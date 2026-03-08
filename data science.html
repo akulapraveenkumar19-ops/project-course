@@ -1,0 +1,155 @@
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Science Course</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f8f9fa;
+    }
+    .navbar {
+      transition: background-color 0.3s;
+      background-color: rgba(0,0,0,0.7);
+    }
+    .navbar .nav-link {
+      color: white !important;
+      font-weight: 500;
+    }
+    .navbar .nav-link:hover {
+      color: #ffc107 !important;
+    }
+    .hero {
+      background: url('https://images.unsplash.com/photo-1534759846116-5791f0a0ca3a') no-repeat center center;
+      background-size: cover;
+      color: white;
+      padding: 140px 20px;
+      text-align: center;
+      position: relative;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      z-index: 0;
+    }
+    .hero h1, .hero p, .hero a {
+      position: relative;
+      z-index: 1;
+    }
+    .course-card {
+      transition: transform 0.2s;
+    }
+    .course-card:hover {
+      transform: scale(1.05);
+    }
+    .section-title {
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg fixed-top navbar-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">hursley</a>
+      <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+ <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about page.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="course page.html">Courses</a></li>
+          <li class="nav-item"><a class="nav-link" href="login page for final project.html">Login</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <section id="home" class="hero">
+    <h1>Data Science Course</h1>
+    <p>Master Python, Machine Learning, AI, and Big Data step by step</p>
+    <a href="#register" class="btn btn-warning btn-lg mt-3">Enroll Now</a>
+  </section>
+  <section id="about" class="container my-5">
+    <h2 class="text-center section-title">About the Course</h2>
+    <div class="row">
+      <div class="col-md-6">
+        <p class="lead">
+          This Data Science course covers everything from Python basics to advanced machine learning. 
+          You,ll work on real datasets, learn visualization techniques, and gain practical skills for industry.
+        </p>
+      </div>
+      <div class="col-md-6">
+        <ul class="list-group">
+          <li class="list-group-item"><i class="bi bi-check-circle text-success"></i> Beginner to Advanced</li>
+          <li class="list-group-item"><i class="bi bi-check-circle text-success"></i> Hands-on Projects</li>
+          <li class="list-group-item"><i class="bi bi-check-circle text-success"></i> Lifetime Access</li>
+          <li class="list-group-item"><i class="bi bi-check-circle text-success"></i> Certificate Included</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section id="modules" class="container my-5">
+    <h2 class="text-center section-title">Course Modules</h2>
+    <div class="row">
+      <div class="col-md-3"><div class="card course-card"><div class="card-body"><h5>Python Basics</h5><p>Data types, functions, libraries.</p></div></div></div>
+      <div class="col-md-3"><div class="card course-card"><div class="card-body"><h5>Data Analysis</h5><p>Pandas, NumPy, data cleaning.</p></div></div></div>
+      <div class="col-md-3"><div class="card course-card"><div class="card-body"><h5>Machine Learning</h5><p>Regression, classification, clustering.</p></div></div></div>
+      <div class="col-md-3"><div class="card course-card"><div class="card-body"><h5>Data Visualization</h5><p>Matplotlib, Seaborn, dashboards.</p></div></div></div>
+    </div>
+  </section>
+  <section class="container my-5">
+    <h2 class="text-center section-title">Meet Your Instructor</h2>
+    <div class="card text-center">
+      <img src="https://via.placeholder.com/200" class="card-img-top rounded-circle mx-auto mt-3" style="width:150px;" alt="Instructor">
+      <div class="card-body">
+        <h4>Dr. Jane Smith</h4>
+        <p>Data Scientist with 12+ years of experience in AI and Big Data. She has trained thousands of students worldwide and is passionate about making data science accessible.</p>
+      </div>
+    </div>
+  </section>
+  <section class="container my-5">
+    <h2 class="text-center section-title">Frequently Asked Questions</h2>
+    <div class="accordion" id="faqAccordion">
+      <div class="accordion-item">
+        <h2 class="accordion-header"><button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#faq1">Do I need prior coding experience?</button></h2>
+        <div id="faq1" class="accordion-collapse collapse show"><div class="accordion-body">No, this course starts from basics and gradually advances.</div></div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq2">Will I get a certificate?</button></h2>
+        <div id="faq2" class="accordion-collapse collapse"><div class="accordion-body">Yes, you’ll receive a certificate upon successful completion.</div></div>
+      </div>
+    </div>
+  </section>
+  <section id="register" class="container my-5">
+    <h2 class="text-center section-title">Register for the Course</h2>
+    <form class="row g-3">
+      <div class="col-md-6">
+        <label for="name" class="form-label">Full Name</label>
+        <input type="text" class="form-control" id="name" placeholder="Enter your name" required>
+      </div>
+      <div class="col-md-6">
+        <label for="email" class="form-label">Email Address</label>
+        <input type="email" class="form-control" id="email" placeholder="Enter your email" required>
+      </div>
+      <div class="col-md-12">
+        <label for="course" class="form-label">Select Course</label>
+        <select id="course" class="form-select">
+          <option selected>Data Science</option>
+        </select>
+      </div>
+      <div class="col-12">
+        <button type="submit" class="btn btn-primary">Submit Registration</button>
+      </div>
+    </form>
+  </section>
+      <footer class="bg-dark text-white text-center py-3">
+    <p>&copy;hursley.co All rights reserved.</p>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

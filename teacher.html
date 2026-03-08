@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Dashboard</title>
+
+<style>
+  .navbar{
+  position:fixed;
+  top:0;
+  width:100%;
+  background:#0d6efd;
+  color:white;
+  padding:15px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:1000;
+}
+
+.navbar a{
+  color:white;
+  text-decoration:none;
+  margin-left:20px;
+  font-weight:500;
+}
+
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:linear-gradient(120deg,#0f5bd3,#3fa9f5);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+/* Login Card */
+
+.card{
+width:350px;
+background:white;
+padding:30px;
+border-radius:15px;
+box-shadow:0 15px 40px rgba(0,0,0,0.2);
+text-align:center;
+}
+
+.card h2{
+color:#0f5bd3;
+margin-bottom:20px;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:8px 0;
+border-radius:20px;
+border:1px solid #ccc;
+}
+
+button{
+padding:10px;
+border:none;
+border-radius:20px;
+background:#0f5bd3;
+color:white;
+cursor:pointer;
+margin-top:10px;
+}
+
+button:hover{
+background:#0c49aa;
+}
+
+/* Dashboard */
+
+.dashboard{
+display:none;
+width:95%;
+max-width:1000px;
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 15px 40px rgba(0,0,0,0.2);
+}
+
+.dashboard h2{
+text-align:center;
+margin-bottom:20px;
+color:#0f5bd3;
+}
+
+/* Add Student */
+
+.add-box{
+display:flex;
+gap:10px;
+margin-bottom:20px;
+flex-wrap:wrap;
+}
+
+.add-box input{
+flex:1;
+}
+
+/* Table */
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th,td{
+padding:10px;
+border:1px solid #ddd;
+text-align:center;
+}
+
+th{
+background:#0f5bd3;
+color:white;
+}
+
+tr:nth-child(even){
+background:#f2f2f2;
+}
+
+.delete-btn{
+background:#ff4b6e;
+}
+
+.logout-btn{
+background:#444;
+margin-top:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+  <div><b>Hursley</b></div>
+  <div>
+    <a href="logo.html">logo</a>
+    <a href="index.html">Home</a>
+    <a href="course page.html">Courses</a>
+    <a href="about page.html">About</a>
+    <a href="login page for final project.html">Login</a>
+    <a href="contect.html">Contact</a>
+  </div>
+</div>
+<!-- LOGIN -->
+
+<div class="card" id="loginBox">
+<h2>Teacher Login</h2>
+
+<input type="text" id="username" placeholder="Username">
+<input type="password" id="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+</div>
+
+<!-- DASHBOARD -->
+
+<div class="dashboard" id="dashboard">
+
+<h2>Student Management</h2>
+
+<div class="add-box">
+
+<input type="text" id="name" placeholder="Student Name">
+<input type="text" id="course" placeholder="Course">
+<input type="email" id="email" placeholder="Email">
+
+<button onclick="addStudent()">Add Student</button>
+
+</div>
+
+<table>
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Course</th>
+<th>Email</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody id="studentTable"></tbody>
+
+</table>
+
+<button class="logout-btn" onclick="logout()">Logout</button>
+
+</div>
+
+<script>
+
+let students = [
+{id:1,name:"praveen",course:"Web Development",email:"praveen@gmail.com"},
+{id:2,name:"ritin",course:"Python",email:"ritin@gmail.com"},
+{id:3,name:"srija yadav",course:"Data Science",email:"srija@gmail.com"},
+{id:4,name:"rohith",course:"Machine Learning",email:"rohith@gmail.com"},
+{id:5,name:"ram",course:"Machine Learning",email:"ram@gmail.com"}
+];
+
+function login(){
+
+let user=document.getElementById("username").value;
+let pass=document.getElementById("password").value;
+
+if(user==="teacher" && pass==="1234"){
+
+document.getElementById("loginBox").style.display="none";
+document.getElementById("dashboard").style.display="block";
+
+loadStudents();
+
+}else{
+
+alert("Invalid Login");
+
+}
+
+}
+
+function loadStudents(){
+
+let table=document.getElementById("studentTable");
+
+table.innerHTML="";
+
+students.forEach((s,index)=>{
+
+table.innerHTML+=`
+
+<tr>
+
+<td>${s.id}</td>
+<td>${s.name}</td>
+<td>${s.course}</td>
+<td>${s.email}</td>
+
+<td>
+<button class="delete-btn" onclick="deleteStudent(${index})">Delete</button>
+</td>
+
+</tr>
+
+`;
+
+});
+
+}
+
+function addStudent(){
+
+let name=document.getElementById("name").value;
+let course=document.getElementById("course").value;
+let email=document.getElementById("email").value;
+
+if(name==="" || course==="" || email===""){
+
+alert("Fill all fields");
+return;
+
+}
+
+students.push({
+id:students.length+1,
+name:name,
+course:course,
+email:email
+});
+
+loadStudents();
+
+document.getElementById("name").value="";
+document.getElementById("course").value="";
+document.getElementById("email").value="";
+
+}
+
+function deleteStudent(index){
+
+students.splice(index,1);
+
+loadStudents();
+
+}
+
+function logout(){
+
+document.getElementById("dashboard").style.display="none";
+document.getElementById("loginBox").style.display="block";
+
+}
+
+</script>
+
+</body>
+</html>

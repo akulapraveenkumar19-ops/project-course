@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI', sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#6a5af9,#9f4cff);
+}
+
+/* CARD */
+.register-card{
+width:380px;
+background:white;
+padding:40px;
+border-radius:20px;
+box-shadow:0 20px 40px rgba(0,0,0,0.2);
+}
+
+.register-card h2{
+text-align:center;
+margin-bottom:25px;
+}
+
+/* INPUTS */
+.input-box{
+margin-bottom:18px;
+}
+
+.input-box label{
+font-size:14px;
+font-weight:600;
+}
+
+.input-box input{
+width:100%;
+padding:12px;
+margin-top:6px;
+border-radius:8px;
+border:1px solid #ccc;
+font-size:15px;
+}
+
+/* BUTTON */
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:10px;
+background:linear-gradient(135deg,#6a5af9,#9f4cff);
+color:white;
+font-size:16px;
+font-weight:600;
+cursor:pointer;
+}
+
+button:hover{
+opacity:0.9;
+}
+
+/* LOGIN LINK */
+.login-link{
+text-align:center;
+margin-top:15px;
+font-size:14px;
+}
+
+.login-link a{
+color:#6a5af9;
+text-decoration:none;
+font-weight:600;
+}
+
+/* MESSAGE */
+.message{
+text-align:center;
+margin-top:15px;
+font-weight:600;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="register-card">
+
+<h2>Create Account</h2>
+
+<form onsubmit="return registerUser()">
+
+<div class="input-box">
+<label>Full Name</label>
+<input type="text" id="name" required>
+</div>
+
+<div class="input-box">
+<label>Email</label>
+<input type="email" id="email" required>
+</div>
+
+<div class="input-box">
+<label>Password</label>
+<input type="password" id="password" required>
+</div>
+
+<div class="input-box">
+<label>Confirm Password</label>
+<input type="password" id="confirmPassword" required>
+</div>
+
+<button type="submit">Register</button>
+
+<div class="message" id="msg"></div>
+
+</form>
+
+<div class="login-link">
+Already have account? <a href="login page for final project.html">Login</a>
+</div>
+
+</div>
+
+<script>
+
+function registerUser(){
+
+let name = document.getElementById("name").value;
+let email = document.getElementById("email").value;
+let pass = document.getElementById("password").value;
+let confirm = document.getElementById("confirmPassword").value;
+let msg = document.getElementById("msg");
+
+if(pass !== confirm){
+msg.style.color="red";
+msg.innerText="Passwords do not match!";
+return false;
+}
+
+msg.style.color="green";
+msg.innerText="Registration Successful ✅";
+
+return false; // Prevent page reload (demo)
+}
+
+</script>
+
+</body>
+</html>

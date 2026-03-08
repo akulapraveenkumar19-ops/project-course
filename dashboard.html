@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Dashboard</title>
+<style>
+
+body{
+font-family:Arial;
+background:#f4f6fb;
+padding:40px;
+}
+
+.card{
+background:white;
+padding:20px;
+margin:20px;
+border-radius:10px;
+box-shadow:0 10px 20px rgba(0,0,0,0.1);
+}
+
+button{
+padding:10px 20px;
+background:#1666f0;
+color:white;
+border:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Welcome <span id="name"></span></h1>
+
+<div class="card">
+<h3>Start Mock Test</h3>
+<button onclick="window.location='mocktest.html'">Start Test</button>
+</div>
+
+<div class="card">
+<h3>Download Certificate</h3>
+<button onclick="window.location='certificate.html'">Generate Certificate</button>
+</div>
+
+<script>
+
+document.getElementById("name").innerText =
+localStorage.getItem("student");
+
+</script>
+
+</body>
+</html>

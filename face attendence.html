@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Face Attendance System</title>
+
+<style>
+
+.navbar{
+  position:fixed;
+  top:0;
+  width:100%;
+  background:#0d6efd;
+  color:white;
+  padding:15px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:1000;
+}
+
+.navbar a{
+  color:white;
+  text-decoration:none;
+  margin-left:20px;
+  font-weight:500;
+}
+
+/* TITLE */
+h2{
+  text-align:center;
+  margin-bottom:20px;
+}
+body{
+font-family:Arial;
+background:#eef2f7;
+text-align:center;
+}
+
+.section{
+display:none;
+}
+
+.active{
+display:block;
+}
+
+.card{
+width:350px;
+margin:auto;
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+margin-top:40px;
+}
+
+input{
+width:90%;
+padding:10px;
+margin:8px;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+padding:10px 20px;
+margin:8px;
+border:none;
+background:#0f5bd3;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#0c49aa;
+}
+
+video{
+width:200px;
+border-radius:10px;
+}
+
+table{
+width:80%;
+margin:auto;
+margin-top:20px;
+border-collapse:collapse;
+}
+
+th,td{
+border:1px solid #ccc;
+padding:10px;
+}
+
+th{
+background:#0f5bd3;
+color:white;
+}
+
+img{
+width:50px;
+height:50px;
+border-radius:50%;
+}
+
+</style>
+</head>
+
+<body>
+<div class="navbar">
+  <div><b>Hursley</b></div>
+  <div>
+    <a href="logo.html">logo</a>
+    <a href="index.html">Home</a>
+    <a href="course page.html">Courses</a>
+    <a href="about page.html">About</a>
+    <a href="face attendence.html">Attendance</a>
+    <a href="login page for final project.html">Login</a>
+    <a href="contect.html">Contact</a>
+  </div>
+</div>
+<!-- HOME -->
+<div class="section active" id="home">
+
+<h2>Face Recognition Attendance</h2>
+
+<button onclick="showStudent()">Student Registration</button>
+
+<button onclick="showTeacher()">Teacher Login</button>
+
+</div>
+
+<!-- STUDENT REGISTRATION -->
+
+<div class="section" id="studentSection">
+
+<div class="card">
+
+<h3>Student Registration</h3>
+
+<input type="text" id="name" placeholder="Student Name">
+
+<input type="text" id="roll" placeholder="Roll Number">
+
+<br>
+
+<video id="video" autoplay></video>
+
+<br>
+
+<button onclick="capture()">Capture Photo</button>
+
+<br>
+
+<button onclick="registerStudent()">Register</button>
+
+<br>
+
+<button onclick="goHome()">Back</button>
+
+</div>
+
+</div>
+
+<!-- TEACHER LOGIN -->
+
+<div class="section" id="teacherLogin">
+
+<div class="card">
+
+<h3>Teacher Login</h3>
+
+<input type="text" id="tuser" placeholder="Username">
+
+<input type="password" id="tpass" placeholder="Password">
+
+<button onclick="teacherLogin()">Login</button>
+
+</div>
+
+</div>
+
+<!-- TEACHER DASHBOARD -->
+
+<div class="section" id="dashboard">
+
+<h2>Registered Students</h2>
+
+<table>
+
+<tr>
+<th>Name</th>
+<th>Roll</th>
+<th>Photo</th>
+</tr>
+
+<tbody id="studentTable"></tbody>
+
+</table>
+
+<br>
+
+<button onclick="logout()">Logout</button>
+
+</div>
+
+<canvas id="canvas" style="display:none;"></canvas>
+
+<script>
+
+const video = document.getElementById("video");
+
+navigator.mediaDevices.getUserMedia({video:true})
+.then(stream=>{
+video.srcObject = stream;
+});
+
+let photoData="";
+
+function capture(){
+
+const canvas=document.getElementById("canvas");
+const ctx=canvas.getContext("2d");
+
+canvas.width=200;
+canvas.height=150;
+
+ctx.drawImage(video,0,0,200,150);
+
+photoData=canvas.toDataURL("image/png");
+
+alert("Photo Captured");
+
+}
+
+function registerStudent(){
+
+let name=document.getElementById("name").value;
+let roll=document.getElementById("roll").value;
+
+if(name==""||roll==""||photoData==""){
+alert("Fill all details");
+return;
+}
+
+let students=JSON.parse(localStorage.getItem("students"))||[];
+
+students.push({
+name:name,
+roll:roll,
+photo:photoData
+});
+
+localStorage.setItem("students",JSON.stringify(students));
+
+alert("Student Registered");
+
+document.getElementById("name").value="";
+document.getElementById("roll").value="";
+
+}
+
+function teacherLogin(){
+
+let user=document.getElementById("tuser").value;
+let pass=document.getElementById("tpass").value;
+
+if(user=="teacher" && pass=="1234"){
+
+document.getElementById("teacherLogin").classList.remove("active");
+document.getElementById("dashboard").classList.add("active");
+
+loadStudents();
+
+}
+else{
+alert("Invalid Login");
+}
+
+}
+
+function loadStudents(){
+
+let students=JSON.parse(localStorage.getItem("students"))||[];
+
+let table=document.getElementById("studentTable");
+
+table.innerHTML="";
+
+students.forEach(s=>{
+
+let row=`
+<tr>
+<td>${s.name}</td>
+<td>${s.roll}</td>
+<td><img src="${s.photo}"></td>
+</tr>
+`;
+
+table.innerHTML+=row;
+
+});
+
+}
+
+function logout(){
+
+document.getElementById("dashboard").classList.remove("active");
+document.getElementById("home").classList.add("active");
+
+}
+
+function showStudent(){
+
+document.getElementById("home").classList.remove("active");
+document.getElementById("studentSection").classList.add("active");
+
+}
+
+function showTeacher(){
+
+document.getElementById("home").classList.remove("active");
+document.getElementById("teacherLogin").classList.add("active");
+
+}
+
+function goHome(){
+
+document.getElementById("studentSection").classList.remove("active");
+document.getElementById("home").classList.add("active");
+
+}
+
+</script>
+
+</body>
+</html>

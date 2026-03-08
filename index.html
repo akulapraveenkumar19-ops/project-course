@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hursley | Learning Platform</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+/* GLOBAL */
+ .navbar{
+  position:fixed;
+  top:0;
+  width:100%;
+  background:#0d6efd;
+  color:white;
+  padding:15px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:1000;
+}
+
+.navbar a{
+  color:white;
+  text-decoration:none;
+  margin-left:20px;
+  font-weight:500;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+padding-top:80px;
+background:#f4f7fb;
+color:#212529;
+}
+
+/* HERO */
+
+.hero{
+min-height:70vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+background:white;
+}
+
+.hero h1{
+font-size:3rem;
+font-weight:bold;
+}
+
+.hero span{
+color:#1666f0;
+}
+
+/* BUTTON */
+
+.btn-main{
+background:#1666f0;
+color:white;
+border:none;
+}
+
+.btn-main:hover{
+background:#0d4ed8;
+}
+
+/* COURSE CARD */
+
+.course-card{
+background:white;
+border-radius:18px;
+padding:20px;
+box-shadow:0 12px 30px rgba(0,0,0,0.12);
+transition:0.3s;
+}
+
+.course-card:hover{
+transform:translateY(-6px);
+}
+
+.course-card img{
+width:100%;
+height:180px;
+object-fit:cover;
+border-radius:15px;
+}
+
+/* COUNTER */
+
+.counter{
+font-size:2.5rem;
+font-weight:bold;
+color:#1666f0;
+}
+
+/* TOOLS SECTION */
+
+.tools-section{
+max-width:1200px;
+margin:60px auto;
+padding:60px;
+border-radius:40px;
+background:linear-gradient(135deg,#0f1b2e,#1e2c46);
+color:white;
+}
+
+.tools-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+gap:20px;
+}
+
+.tool-card{
+background:white;
+border-radius:16px;
+padding:25px;
+text-align:center;
+color:#222;
+transition:0.3s;
+}
+
+.tool-card img{
+width:50px;
+margin-bottom:15px;
+}
+
+.tool-card:hover{
+transform:translateY(-8px);
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* CTA BAR */
+
+.cta-bar{
+position:fixed;
+bottom:0;
+width:100%;
+background:linear-gradient(90deg,#6a3cff,#b14cff);
+color:white;
+padding:15px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.cta-buttons button{
+margin-left:10px;
+padding:10px 20px;
+border:none;
+border-radius:8px;
+font-weight:600;
+}
+
+.download-btn{
+background:white;
+color:#6a3cff;
+}
+
+.apply-btn{
+background:#22c55e;
+color:white;
+}
+
+/* CURRICULUM */
+
+.curriculum{
+max-width:1200px;
+margin:60px auto;
+padding:40px;
+}
+
+.curriculum-box{
+display:flex;
+gap:30px;
+}
+
+.modules{
+width:30%;
+}
+
+.module-btn{
+width:100%;
+padding:16px;
+border:none;
+border-radius:10px;
+margin-bottom:12px;
+background:#eee;
+cursor:pointer;
+}
+
+.module-btn.active{
+background:#243d63;
+color:white;
+}
+
+.module-content{
+width:70%;
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 10px 40px rgba(0,0,0,0.08);
+}
+
+.point::before{
+content:"✔ ";
+color:#22c55e;
+}
+
+/* CERTIFICATE */
+
+.certificate{
+max-width:900px;
+margin:60px auto;
+background:white;
+padding:60px;
+border:8px solid gold;
+text-align:center;
+box-shadow:0 20px 50px rgba(0,0,0,0.2);
+}
+
+.name{
+font-size:32px;
+font-weight:bold;
+margin:20px 0;
+border-bottom:2px solid #ddd;
+display:inline-block;
+padding:10px 40px;
+}
+
+.footer-sign{
+display:flex;
+justify-content:space-between;
+margin-top:60px;
+}
+
+/* FOOTER */
+
+footer{
+margin-top:60px;
+padding:15px;
+background:#1666f0;
+color:white;
+text-align:center;
+}
+
+.toast-box{
+position:fixed;
+bottom:80px;
+right:30px;
+background:#1666f0;
+color:white;
+padding:12px 20px;
+border-radius:10px;
+display:none;
+}
+<style>
+
+/* GLOBAL */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+padding-top:80px;
+background:#f4f7fb;
+color:#222;
+transition:.3s;
+}
+
+/* DARK MODE */
+
+.dark{
+background:#0f172a;
+color:white;
+}
+
+.dark .course-card{
+background:#1e293b;
+color:white;
+}
+
+.dark .certificate{
+background:#1e293b;
+color:white;
+}
+
+/* NAVBAR */
+
+.navbar{
+position:fixed;
+top:0;
+width:100%;
+background:#0d6efd;
+padding:15px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+z-index:1000;
+transition:.3s;
+}
+
+.navbar a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+font-weight:500;
+}
+
+.navbar a:hover{
+color:#ffd700;
+}
+
+/* HERO */
+
+.hero{
+min-height:70vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+background:linear-gradient(135deg,#4f8cff,#7b3cff);
+color:white;
+}
+
+/* BUTTON */
+
+.btn-main{
+background:white;
+color:#1666f0;
+font-weight:bold;
+}
+
+.btn-main:hover{
+background:#f1f5ff;
+}
+
+/* COURSE CARD */
+
+.course-card{
+background:white;
+border-radius:20px;
+padding:20px;
+box-shadow:0 15px 40px rgba(0,0,0,0.15);
+transition:.3s;
+}
+
+.course-card:hover{
+transform:translateY(-10px) scale(1.03);
+}
+
+.course-card img{
+width:100%;
+height:180px;
+object-fit:cover;
+border-radius:15px;
+}
+
+/* SEARCH */
+
+.search{
+max-width:400px;
+margin:auto;
+margin-bottom:40px;
+}
+
+.search input{
+width:100%;
+padding:12px;
+border-radius:10px;
+border:1px solid #ccc;
+}
+
+/* PROGRESS */
+
+.progress{
+height:10px;
+border-radius:10px;
+margin-top:10px;
+}
+
+/* COUNTER */
+
+.counter{
+font-size:2.5rem;
+font-weight:bold;
+color:#1666f0;
+}
+
+/* CERTIFICATE */
+
+.certificate{
+max-width:900px;
+margin:80px auto;
+background:white;
+padding:60px;
+border:8px solid gold;
+text-align:center;
+box-shadow:0 20px 50px rgba(0,0,0,0.2);
+border-radius:20px;
+}
+
+/* BACK TO TOP */
+
+#topBtn{
+position:fixed;
+bottom:40px;
+right:30px;
+background:#1666f0;
+color:white;
+border:none;
+padding:12px 16px;
+border-radius:50%;
+cursor:pointer;
+display:none;
+}
+
+/* FOOTER */
+
+footer{
+margin-top:60px;
+padding:15px;
+background:#1666f0;
+color:white;
+text-align:center;
+}
+
+.toast-box{
+position:fixed;
+bottom:80px;
+right:30px;
+background:#1666f0;
+color:white;
+padding:12px 20px;
+border-radius:10px;
+display:none;
+}
+
+</style>
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+  <div><b>Hursley</b></div>
+  <div>
+    <a href="logo.html">logo</a>
+    <a href="index.html">Home</a>
+    <a href="face attendence.html">Attendance</a>
+    <a href="course page.html">Courses</a>
+    <a href="about page.html">About</a>
+    <a href="login page for final project.html">Login</a>
+    <a href="contect.html">Contact</a>
+  </div>
+</div>
+
+
+<!-- HERO -->
+
+<section class="hero">
+<div>
+<h1>Learn <span id="typing"></span></h1>
+<p class="fs-5 mt-3">Upgrade your skills with industry-ready courses</p>
+<button class="btn btn-main btn-lg mt-3" onclick="showToast()"
+href="registration for final fw.html">Get Started</button>
+</div>
+</section>
+
+<!-- COUNTERS -->
+
+<div class="container text-center my-5">
+<div class="row">
+
+<div class="col-md-4">
+<div class="counter">10000+</div>
+<p>Students Trained</p>
+</div>
+
+<div class="col-md-4">
+<div class="counter">22 LPA</div>
+<p>Highest Package</p>
+</div>
+
+<div class="col-md-4">
+<div class="counter">100+</div>
+<p>Hiring Partners</p>
+</div>
+
+</div>
+</div>
+
+<!-- COURSES -->
+
+<div class="container">
+<h2 class="text-center fw-bold mb-4">Popular Courses</h2>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+<div class="course-card">
+<img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085">
+<h5 class="mt-3">Web Development</h5>
+<p>HTML, CSS, JavaScript & Bootstrap</p>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="course-card">
+<img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c">
+<h5 class="mt-3">Data Science</h5>
+<p>Python, ML & Analytics</p>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="course-card">
+<img src="https://images.unsplash.com/photo-1559028012-481c04fa702d">
+<h5 class="mt-3">UI/UX Design</h5>
+<p>Design Thinking & Prototyping</p>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- CERTIFICATE -->
+
+<div class="certificate">
+
+<h2>Certificate of Completion</h2>
+
+<p>This certificate is proudly presented to</p>
+
+<div class="name" id="studentName"></div>
+
+<p>for successfully completing the course</p>
+
+<h4>Python Fundamentals & Data Analytics</h4>
+
+<p>Date: <span id="date"></span></p>
+
+<button onclick="downloadCertificate()">Download Certificate</button>
+
+<p style="margin-top:20px;font-size:12px;">
+Certificate ID: <span id="certId"></span>
+</p>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+<p>&copy; <span id="year"></span> Hursley | All rights reserved</p>
+</footer>
+<div class="toast-box" id="toast">Welcome to Hursley</div>
+
+<script>
+
+/* typing */
+
+const words=["Smart","Faster","Better"];
+let i=0,j=0,del=false;
+const typing=document.getElementById("typing");
+
+function type(){
+let word=words[i];
+
+typing.textContent=del?word.substring(0,j--):word.substring(0,j++);
+
+if(!del && j===word.length){del=true;setTimeout(type,800);return;}
+if(del && j===0){del=false;i=(i+1)%words.length;}
+
+setTimeout(type,120);
+}
+type();
+
+/* toast */
+
+function showToast(){
+let toast=document.getElementById("toast");
+toast.style.display="block";
+setTimeout(()=>toast.style.display="none",3000);
+}
+
+/* certificate */
+
+let name=localStorage.getItem("username");
+
+if(!name){
+name=prompt("Enter Your Name");
+localStorage.setItem("username",name);
+}
+
+document.getElementById("studentName").innerText=name;
+
+document.getElementById("date").innerText=new Date().toLocaleDateString();
+
+let certId="HRSLY-"+Math.floor(Math.random()*100000);
+
+document.getElementById("certId").innerText=certId;
+
+function downloadCertificate(){
+window.print();
+}
+
+document.getElementById("year").innerText=new Date().getFullYear();
+/* typing animation */
+
+const words=["Smart","Faster","Better"];
+let i=0,j=0,del=false;
+const typing=document.getElementById("typing");
+
+function type(){
+let word=words[i];
+typing.textContent=del?word.substring(0,j--):word.substring(0,j++);
+
+if(!del && j===word.length){del=true;setTimeout(type,800);return;}
+if(del && j===0){del=false;i=(i+1)%words.length;}
+
+setTimeout(type,120);
+}
+type();
+
+/* toast */
+
+function showToast(){
+let toast=document.getElementById("toast");
+toast.style.display="block";
+setTimeout(()=>toast.style.display="none",3000);
+}
+
+/* dark mode */
+
+function toggleDark(){
+document.body.classList.toggle("dark");
+}
+
+/* search */
+
+function searchCourse(val){
+
+let cards=document.querySelectorAll(".course-card");
+
+cards.forEach(card=>{
+
+if(card.innerText.toLowerCase().includes(val.toLowerCase()))
+card.style.display="block";
+else
+card.style.display="none";
+
+});
+
+}
+
+/* certificate */
+
+let name=localStorage.getItem("username");
+
+if(!name){
+name=prompt("Enter Your Name");
+localStorage.setItem("username",name);
+}
+
+document.getElementById("studentName").innerText=name;
+
+document.getElementById("date").innerText=new Date().toLocaleDateString();
+
+let certId="HRSLY-"+Math.floor(Math.random()*100000);
+
+document.getElementById("certId").innerText=certId;
+
+function downloadCertificate(){
+window.print();
+}
+
+document.getElementById("year").innerText=new Date().getFullYear();
+
+/* back to top */
+
+let btn=document.getElementById("topBtn");
+
+window.onscroll=function(){
+if(document.documentElement.scrollTop>200){
+btn.style.display="block";
+}else{
+btn.style.display="none";
+}
+}
+
+function topFunction(){
+document.documentElement.scrollTop=0;
+}
+
+
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Mock Test</title>
+
+<style>
+
+body{
+font-family:'Segoe UI';
+background:#f4f6fb;
+margin:0;
+padding:0;
+}
+
+.header{
+background:#0056ff;
+color:white;
+padding:20px;
+text-align:center;
+font-size:22px;
+}
+
+.container{
+max-width:700px;
+margin:40px auto;
+background:white;
+padding:30px;
+border-radius:12px;
+box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+
+.timer{
+font-size:20px;
+color:red;
+margin-bottom:10px;
+}
+
+.progress{
+height:8px;
+background:#ddd;
+border-radius:10px;
+overflow:hidden;
+margin-bottom:20px;
+}
+
+.progress-bar{
+height:100%;
+width:0%;
+background:#0056ff;
+}
+
+.question{
+font-size:18px;
+margin-bottom:15px;
+}
+
+.options label{
+display:block;
+background:#f5f7ff;
+margin-bottom:10px;
+padding:12px;
+border-radius:8px;
+cursor:pointer;
+}
+
+.options label:hover{
+background:#e2e9ff;
+}
+
+button{
+margin-top:20px;
+padding:12px 25px;
+background:#0056ff;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-size:16px;
+}
+
+button:hover{
+background:#003ecc;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+Python Fundamentals Mock Test
+</div>
+
+<div class="container">
+
+<div class="timer">Time Left : <span id="time">120</span> sec</div>
+
+<div class="progress">
+<div class="progress-bar" id="progress"></div>
+</div>
+
+<div class="question">
+1. Python is a ?
+</div>
+
+<div class="options">
+<label><input type="radio" name="q1"> Programming Language</label>
+<label><input type="radio" name="q1"> Database</label>
+<label><input type="radio" name="q1"> Browser</label>
+<label><input type="radio" name="q1"> Operating System</label>
+</div>
+
+<button onclick="submitTest()">Submit Test</button>
+
+</div>
+
+<script>
+
+let time = 120;
+let progress = 0;
+
+let timer = setInterval(function(){
+
+time--;
+progress += 0.83;
+
+document.getElementById("time").innerText=time;
+document.getElementById("progress").style.width=progress+"%";
+
+if(time<=0){
+clearInterval(timer);
+alert("Time Up!");
+window.location.href="certificate.html";
+}
+
+},1000);
+
+function submitTest(){
+alert("Test Submitted Successfully");
+window.location.href="certificate.html";
+}
+
+</script>
+
+</body>
+</html>

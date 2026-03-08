@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Registration</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI;
+}
+
+/* BACKGROUND */
+
+body{
+background:linear-gradient(135deg,#4facfe,#8e44ad);
+min-height:100vh;
+padding-top:80px;
+}
+
+/* NAVBAR */
+
+.navbar{
+position:fixed;
+top:0;
+width:100%;
+background:rgba(0,0,0,0.4);
+backdrop-filter:blur(10px);
+color:white;
+padding:15px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+z-index:1000;
+}
+
+.navbar a{
+color:white;
+text-decoration:none;
+margin-left:18px;
+font-weight:500;
+transition:.3s;
+}
+
+.navbar a:hover{
+color:#ffd700;
+}
+
+/* MAIN CARD */
+
+.container{
+max-width:650px;
+margin:auto;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(15px);
+padding:25px;
+border-radius:20px;
+box-shadow:0 15px 40px rgba(0,0,0,0.3);
+color:white;
+text-align:center;
+}
+
+/* INPUT */
+
+input{
+width:100%;
+padding:12px;
+margin:8px 0;
+border-radius:10px;
+border:none;
+outline:none;
+}
+
+/* BUTTON */
+
+button{
+padding:12px 18px;
+border:none;
+border-radius:10px;
+background:#0d6efd;
+color:white;
+cursor:pointer;
+margin-top:10px;
+font-weight:600;
+transition:.3s;
+}
+
+button:hover{
+background:#0b5ed7;
+transform:scale(1.05);
+}
+
+/* CAMERA */
+
+video{
+width:220px;
+border-radius:12px;
+margin-top:10px;
+border:3px solid white;
+}
+
+img{
+width:80px;
+height:80px;
+border-radius:10px;
+}
+
+/* TABLE */
+
+table{
+width:100%;
+margin-top:20px;
+border-collapse:collapse;
+background:white;
+color:black;
+border-radius:10px;
+overflow:hidden;
+}
+
+th{
+background:#0d6efd;
+color:white;
+padding:10px;
+}
+
+td{
+padding:8px;
+border-bottom:1px solid #ddd;
+font-size:14px;
+}
+
+tr:hover{
+background:#f2f2f2;
+}
+
+/* SEARCH */
+
+.search{
+margin-top:10px;
+}
+
+/* COUNT */
+
+.count{
+margin-top:10px;
+font-size:16px;
+font-weight:bold;
+color:#ffd700;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+<div><b>Hursley</b></div>
+
+<div>
+<a href="#">Home</a>
+<a href="#">Courses</a>
+<a href="#">Attendance</a>
+<a href="#">Login</a>
+<a href="#">Contact</a>
+</div>
+</div>
+
+<!-- MAIN -->
+
+<div class="container">
+
+<h2>🎓 Student Registration</h2>
+
+<input type="text" id="name" placeholder="Student Name">
+
+<input type="text" id="roll" placeholder="Roll Number">
+
+<input type="email" id="email" placeholder="Email">
+
+<video id="video" autoplay></video><br>
+
+<button onclick="capturePhoto()">📷 Capture Photo</button>
+
+<canvas id="canvas" style="display:none;"></canvas>
+
+<br><br>
+
+<img id="photo">
+
+<br>
+
+<button onclick="registerStudent()">✔ Register Student</button>
+
+<div class="search">
+<input type="text" placeholder="🔍 Search student..." onkeyup="searchStudent(this.value)">
+</div>
+
+<div class="count">
+Total Students: <span id="total">0</span>
+</div>
+
+<h3>📋 Student List</h3>
+
+<table>
+<thead>
+
+<tr>
+<th>Name</th>
+<th>Roll</th>
+<th>Email</th>
+<th>Photo</th>
+<th>Action</th>
+</tr>
+
+</thead>
+
+<tbody id="studentTable"></tbody>
+
+</table>
+
+</div>
+
+<script>
+
+const video = document.getElementById("video");
+const canvas = document.getElementById("canvas");
+const photo = document.getElementById("photo");
+
+let capturedImage="";
+
+/* CAMERA */
+
+navigator.mediaDevices.getUserMedia({video:true})
+.then(stream=> video.srcObject = stream)
+.catch(()=> alert("Camera access denied"));
+
+/* CAPTURE */
+
+function capturePhoto(){
+
+const ctx = canvas.getContext("2d");
+
+canvas.width=150;
+canvas.height=150;
+
+ctx.drawImage(video,0,0,150,150);
+
+capturedImage = canvas.toDataURL("image/jpeg",0.6);
+
+photo.src=capturedImage;
+
+}
+
+/* REGISTER */
+
+function registerStudent(){
+
+const name=document.getElementById("name").value;
+const roll=document.getElementById("roll").value;
+const email=document.getElementById("email").value;
+
+if(!name || !roll || !email || !capturedImage){
+alert("Fill all fields & capture photo");
+return;
+}
+
+let students=JSON.parse(localStorage.getItem("students")) || [];
+
+students.push({
+name,
+roll,
+email,
+photo:capturedImage
+});
+
+localStorage.setItem("students",JSON.stringify(students));
+
+alert("Student Registered Successfully");
+
+clearForm();
+
+loadStudents();
+
+}
+
+/* LOAD TABLE */
+
+function loadStudents(){
+
+let students=JSON.parse(localStorage.getItem("students")) || [];
+
+const table=document.getElementById("studentTable");
+
+table.innerHTML="";
+
+students.forEach((s,i)=>{
+
+table.innerHTML+=`
+
+<tr>
+<td>${s.name}</td>
+<td>${s.roll}</td>
+<td>${s.email}</td>
+<td><img src="${s.photo}"></td>
+<td><button onclick="deleteStudent(${i})">❌</button></td>
+</tr>
+
+`;
+
+});
+
+document.getElementById("total").innerText=students.length;
+
+}
+
+/* DELETE */
+
+function deleteStudent(index){
+
+let students=JSON.parse(localStorage.getItem("students"));
+
+students.splice(index,1);
+
+localStorage.setItem("students",JSON.stringify(students));
+
+loadStudents();
+
+}
+
+/* SEARCH */
+
+function searchStudent(val){
+
+let rows=document.querySelectorAll("#studentTable tr");
+
+rows.forEach(row=>{
+
+if(row.innerText.toLowerCase().includes(val.toLowerCase()))
+row.style.display="";
+else
+row.style.display="none";
+
+});
+
+}
+
+/* CLEAR */
+
+function clearForm(){
+
+capturedImage="";
+photo.src="";
+
+document.getElementById("name").value="";
+document.getElementById("roll").value="";
+document.getElementById("email").value="";
+
+}
+
+loadStudents();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Course Registration</title>
+
+<style>
+  .navbar{
+  position:fixed;
+  top:0;
+  width:100%;
+  background:#0d6efd;
+  color:white;
+  padding:15px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:1000;
+}
+
+.navbar a{
+  color:white;
+  text-decoration:none;
+  margin-left:20px;
+  font-weight:500;
+}
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+/* Common */
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(120deg,#5f9cff,#a855f7);
+}
+
+/* Sections */
+.section{
+  display:none;
+  text-align:center;
+  width:100%;
+}
+
+.active{
+  display:block;
+}
+
+/* Home Page */
+.home h1{
+  font-size:40px;
+  color:white;
+  margin-bottom:15px;
+}
+
+.home p{
+  color:white;
+  margin-bottom:30px;
+}
+
+.btn{
+  padding:12px 28px;
+  margin:10px;
+  border:none;
+  border-radius:5px;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.teacher-btn{
+  background:#2b4eff;
+  color:white;
+}
+
+.student-btn{
+  background:#ff4b6e;
+  color:white;
+}
+
+.btn:hover{
+  transform:scale(1.1);
+}
+
+/* Login Card */
+.card{
+  width:350px;
+  background:white;
+  padding:30px;
+  border-radius:15px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.2);
+}
+
+.card h2{
+  margin-bottom:20px;
+  color:#0f5bd3;
+}
+
+input{
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border-radius:25px;
+  border:1px solid #ccc;
+}
+
+/* Dashboard */
+.dashboard{
+  width:90%;
+  max-width:900px;
+  background:white;
+  padding:30px;
+  border-radius:15px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.2);
+}
+
+.dashboard h2{
+  margin-bottom:20px;
+  color:#0f5bd3;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+th, td{
+  padding:10px;
+  border:1px solid #ddd;
+  text-align:center;
+}
+
+th{
+  background:#0f5bd3;
+  color:white;
+}
+
+.logout-btn{
+  background:#ff4b6e;
+  margin-top:20px;
+  color:white;
+}
+
+</style>
+</head>
+
+<body>
+  <div class="navbar">
+  <div><b>Hursley</b></div>
+  <div>
+    <a href="logo.html">logo</a>
+    <a href="index.html">Home</a>
+    <a href="face attendence.html">Attendance</a>
+    <a href="course page.html">Courses</a>
+    <a href="about page.html">About</a>
+    <a href="login page for final project.html">Login</a>
+    <a href="contect.html">Contact</a>
+  </div>
+</div>
+
+
+<!-- HOME PAGE -->
+<div class="section home active" id="home">
+  <h1>ONLINE COURSE REGISTRATION</h1>
+  <p>HASSLE FREE COURSE REGISTRATION SYSTEM</p>
+  <button class="btn teacher-btn" onclick="showLogin()">LOGIN AS A TEACHER</button>
+  <button class="btn student-btn" onclick="showStudentLogin()">LOGIN AS A STUDENT</button>
+</div>
+
+<!-- TEACHER LOGIN -->
+<div class="section" id="loginSection">
+  <div class="card">
+    <h2>Teacher Login</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button class="btn teacher-btn" onclick="login()">Login</button>
+  </div>
+</div>
+<!-- STUDENT LOGIN -->
+<div class="section" id="studentLoginSection">
+  <div class="card">
+    <h2>Student Login</h2>
+    <input type="text" id="studentUsername" placeholder="Username">
+    <input type="password" id="studentPassword" placeholder="Password">
+    <button class="btn student-btn" onclick="studentLogin('student')">Login</button>
+  </div>
+</div>
+<!-- DASHBOARD -->
+<div class="section" id="dashboardSection">
+  <div class="dashboard">
+    <h2>Student List</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Course</th>
+          <th>Email</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="studentTable"></tbody>
+    </table>
+
+    <button class="btn logout-btn" onclick="logout()">Logout</button>
+  </div>
+</div>
+
+
+
+<script>
+const students = [
+  {id:1, name:"Rahul Kumar", course:"Web Development", email:"rahul@gmail.com", status:"Active"},
+  {id:2, name:"Priya Sharma", course:"Python Programming", email:"priya@gmail.com", status:"Active"},
+  {id:3, name:"Arjun Reddy", course:"Database Systems", email:"arjun@gmail.com", status:"Pending"},
+  {id:4, name:"Sneha Patel", course:"Machine Learning", email:"sneha@gmail.com", status:"Active"},
+  {id:5, name:"Vikram Singh", course:"Cyber Security", email:"vikram@gmail.com", status:"Pending"}
+];
+
+function showLogin(){
+  document.getElementById("home").classList.remove("active");
+  document.getElementById("loginSection").classList.add("active");
+}
+
+function login(){
+  let user = document.getElementById("username").value;
+  let pass = document.getElementById("password").value;
+
+  if(user === "teacher" && pass === "1234"){
+    document.getElementById("loginSection").classList.remove("active");
+    document.getElementById("dashboardSection").classList.add("active");
+    loadStudents();
+  }else{
+    alert("Invalid Login");
+  }
+}
+
+function loadStudents(){
+  const table = document.getElementById("studentTable");
+  table.innerHTML = "";
+
+  students.forEach(student=>{
+    table.innerHTML += `
+      <tr>
+        <td>${student.id}</td>
+        <td>${student.name}</td>
+        <td>${student.course}</td>
+        <td>${student.email}</td>
+        <td>${student.status}</td>
+      </tr>
+    `;
+  });
+}
+
+function logout(){
+  document.getElementById("dashboardSection").classList.remove("active");
+  document.getElementById("home").classList.add("active");
+}
+function showStudentLogin(){
+  document.getElementById("home").classList.remove("active");
+  document.getElementById("studentLoginSection").classList.add("active");
+}
+
+function studentLogin(){
+  let user = document.getElementById("studentUsername").value;
+  let pass = document.getElementById("studentPassword").value;
+
+  if(user === "student" && pass === "1234"){
+    alert("Student Login Successful");
+    // You can redirect if you want
+    // window.location.href = "index.html";
+  }else{
+    alert("Invalid Student Login");
+  }
+}
+/* Get Username */
+let name = localStorage.getItem("username");
+
+if(!name){
+name = prompt("Enter Your Name");
+localStorage.setItem("username",name);
+}
+
+document.getElementById("studentName").innerText=name;
+
+/* Date */
+
+let today = new Date().toLocaleDateString();
+document.getElementById("date").innerText=today;
+
+/* Generate Certificate ID */
+
+let certId = "HRSLY-" + Math.floor(Math.random()*100000);
+document.getElementById("certId").innerText = certId;
+
+/* Download */
+
+function downloadCertificate(){
+window.print();
+}
+
+</script>
+
+</body>
+</html>

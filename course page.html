@@ -1,0 +1,406 @@
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Course Cards</title>
+
+<style>
+
+/* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Segoe UI, sans-serif;
+}
+
+/* BODY */
+body{
+  background:#f5f7fb;
+  padding-top:80px;
+}
+
+/* NAVBAR */
+.navbar{
+  position:fixed;
+  top:0;
+  width:100%;
+  background:#0d6efd;
+  color:white;
+  padding:15px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:1000;
+}
+
+.navbar a{
+  color:white;
+  text-decoration:none;
+  margin-left:20px;
+  font-weight:500;
+}
+
+/* TITLE */
+h2{
+  text-align:center;
+  margin-bottom:20px;
+}
+
+/* SEARCH */
+#search{
+  display:block;
+  margin:20px auto;
+  padding:10px;
+  width:300px;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+
+/* GRID */
+.course-container{
+  max-width:1200px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:25px;
+  padding:20px;
+}
+
+/* CARD */
+.course-card{
+  background:#fff;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 4px 15px rgba(0,0,0,0.08);
+  transition:.3s;
+  cursor:pointer;
+}
+
+.course-card:hover{
+  transform:translateY(-6px);
+}
+
+/* IMAGE */
+.card-image{
+  position:relative;
+  height:180px;
+}
+
+.card-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* TAG */
+.tag{
+  position:absolute;
+  top:12px;
+  left:12px;
+  background:#efe7ff;
+  color:#6f42c1;
+  font-size:12px;
+  padding:6px 12px;
+  border-radius:20px;
+  font-weight:bold;
+}
+
+/* BODY */
+.card-body{
+  padding:18px;
+}
+
+.projects{
+  font-size:13px;
+  color:#666;
+}
+
+.title{
+  font-size:18px;
+  font-weight:bold;
+  margin:10px 0;
+}
+
+.hours{
+  font-size:14px;
+  color:#777;
+}
+
+.view{
+  display:block;
+  text-align:center;
+  margin:15px 0;
+  color:#0d6efd;
+  font-weight:bold;
+  text-decoration:none;
+}
+
+.subscription{
+  font-size:13px;
+  color:#a67c00;
+  text-align:center;
+}
+.course-container{
+  display:flex;
+  flex-wrap:wrap;
+  gap:25px;
+  padding:30px;
+}
+
+.course-card{
+  width:320px;
+  background:#fff;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 4px 12px rgba(0,0,0,0.1);
+  transition:0.3s;
+}
+
+.course-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 12px 25px rgba(0,0,0,0.15);
+}
+
+.course-img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+}
+
+.course-body{
+  padding:18px;
+}
+
+.course-tag{
+  background:#e8f0ff;
+  color:#0056ff;
+  font-size:12px;
+  padding:5px 12px;
+  border-radius:20px;
+}
+
+.course-body h3{
+  margin:12px 0;
+  font-size:18px;
+}
+
+.course-stats{
+  color:#666;
+  font-size:14px;
+}
+
+.course-btn{
+  margin-top:15px;
+  width:100%;
+  padding:12px;
+  border:none;
+  background:#0056ff;
+  color:white;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.course-btn:hover{
+  background:#003ecc;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div><b>Hursley</b></div>
+  <div>
+    <a href="logo.html">logo</a>
+    <a href="index.html">Home</a>
+    <a href="course page.html">Courses</a>
+    <a href="about page.html">About</a>
+    <a href="login page for final project.html">Login</a>
+    <a href="contect.html">Contact</a>
+  </div>
+</div>
+
+<h2 id="welcome">Welcome</h2>
+
+<input type="text" id="search" placeholder="Search Course...">
+
+<!-- COURSE GRID -->
+<div class="course-container" id="courseContainer">
+
+<!-- CARD 1 -->
+<div class="course-card">
+<div class="card-image">
+<img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71">
+<div class="tag">PRO</div>
+</div>
+<div class="card-body">
+<div class="projects">2 Projects</div>
+<div class="title">Excel Data Analytics</div>
+<div class="hours">5 hrs content</div>
+<a class="view" href="https://www.classcentral.com/course/youtube-excel-data-analysis-full-course-tutorial-7-hours-293936">View Course</a>
+<div class="subscription">Included with Pro+</div>
+</div>
+</div>
+
+<!-- CARD 2 -->
+<div class="course-card">
+<div class="card-image">
+<img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085">
+<div class="tag">PRO</div>
+</div>
+<div class="card-body">
+<div class="projects">1 Project</div>
+<div class="title">Power BI Visualization</div>
+<div class="hours">11 hrs content</div>
+<a class="view" href="https://www.coursera.org/learn/data-analysis-and-visualization-with-power-bi">View Course</a>
+<div class="subscription">Included with Pro+</div>
+</div>
+</div>
+
+<!-- CARD 3 -->
+<div class="course-card">
+<div class="card-image">
+<img src="https://images.unsplash.com/photo-1518770660439-4636190af475">
+<div class="tag">PRO</div>
+</div>
+<div class="card-body">
+<div class="projects">4 Projects</div>
+<div class="title">SQL & Excel Analytics</div>
+<div class="hours">8 hrs content</div>
+<a class="view" href="https://www.classcentral.com/course/freecodecamp-data-analyst-bootcamp-for-beginners-sql-tableau-power-bi-python-excel-pandas-projects-more-276908">View Course</a>
+<div class="subscription">Included with Pro+</div>
+</div>
+</div>
+
+<!-- CARD 4 -->
+<div class="course-card">
+<div class="card-image">
+<img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4">
+<div class="tag">FREE</div>
+</div>
+<div class="card-body">
+<div class="projects">4.6 ★ | 866K learners</div>
+<div class="title">Python Fundamentals</div>
+<div class="hours">2.5 hrs</div>
+<a class="view" href="https://www.mygreatlearning.com/academy/learn-for-free/courses/python-fundamentals-for-beginners">View Course</a>
+<div class="subscription">Free Course</div>
+</div>
+</div>
+<div class="course-container">
+
+  <!-- Course 1 -->
+  <div class="course-card">
+    <img src="mechien learning python.jpeg" class="course-img">
+    <div class="course-body">
+      <span class="course-tag">BASICS</span>
+      <h3>Python for Machine Learning</h3>
+      <p class="course-stats">⭐ 4.5 | 467K+ Learners</p>
+      <button class="course-btn" onclick="viewCourse('Python ML')">View Course</button>
+    </div>
+  </div>
+
+  <!-- Course 2 -->
+  <div class="course-card">
+    <img src="mlp.jpeg" class="course-img">
+    <div class="course-body">
+      <span class="course-tag">BASICS</span>
+      <h3>Machine Learning with Python</h3>
+      <p class="course-stats">⭐ 4.6 | 95K+ Learners</p>
+      <button class="course-btn" onclick="viewCourse('ML Python')">View Course</button>
+    </div>
+  </div>
+
+  <!-- Course 3 -->
+  <div class="course-card">
+    <img src="aiml.jpeg" class="course-img">
+    <div class="course-body">
+      <span class="course-tag">NEW</span>
+      <h3>Artificial Intelligence & Deep Learning</h3>
+      <p class="course-stats">⭐ 4.4 | 38K+ Learners</p>
+      <button class="course-btn" onclick="viewCourse('AI DL')">View Course</button>
+    </div>
+  </div>
+
+  <!-- Course 4 -->
+  <div class="course-card">
+    <img src="data fundation.jpeg" class="course-img">
+    <div class="course-body">
+      <span class="course-tag">INTERMEDIATE</span>
+      <h3>Data Science Foundations</h3>
+      <p class="course-stats">⭐ 4.7 | 120K+ Learners</p>
+      <button class="course-btn" onclick="viewCourse('Data Science')">View Course</button>
+    </div>
+  </div>
+
+  <!-- Course 5 -->
+  <div class="course-card">
+    <img src="nlp.jpeg" class="course-img">
+    <div class="course-body">
+      <span class="course-tag">ADVANCED</span>
+      <h3>Natural Language Processing</h3>
+      <p class="course-stats">⭐ 4.6 | 60K+ Learners</p>
+      <button class="course-btn" onclick="viewCourse('NLP')">View Course</button>
+    </div>
+  </div>
+
+  <!-- Course 6 -->
+  <div class="course-card">
+    <img src="computer.jpeg" class="course-img">
+    <div class="course-body">
+      <span class="course-tag">ADVANCED</span>
+      <h3>Computer Vision Basics</h3>
+      <p class="course-stats">⭐ 4.5 | 42K+ Learners</p>
+      <button class="course-btn" onclick="viewCourse('Computer Vision')">View Course</button>
+    </div>
+  </div>
+
+</div>
+
+
+</div>
+
+<script>
+
+/* Welcome Name */
+let username = localStorage.getItem("username");
+if(!username){
+  username = prompt("Enter Your Name");
+  localStorage.setItem("username", username);
+}
+document.getElementById("welcome").innerText = "Welcome " + username;
+
+/* Card Click */
+document.querySelectorAll(".course-card").forEach(card=>{
+  card.addEventListener("click",()=>{
+    let title = card.querySelector(".title").innerText;
+    alert("COURSE PAGE LOADING: " + title);
+   
+  });
+});
+
+/* View Button */
+document.querySelectorAll(".view").forEach(btn=>{
+  btn.addEventListener("click",(e)=>{
+    e.stopPropagation();
+    alert("Course Page Loading...");
+  });
+});
+
+/* Search */
+document.getElementById("search").addEventListener("keyup", function(){
+  let value = this.value.toLowerCase();
+  document.querySelectorAll(".course-card").forEach(card=>{
+    let title = card.querySelector(".title").innerText.toLowerCase();
+    card.style.display = title.includes(value) ? "block" : "none";
+  });
+});
+
+</script>
+
+</body>
+</html>

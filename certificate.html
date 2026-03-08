@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Certificate of Completion</title>
+
+<style>
+
+body{
+margin:0;
+padding:0;
+font-family:Georgia;
+background:linear-gradient(135deg,#1e3c72,#2a5298);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+/* Certificate Box */
+
+.certificate{
+width:900px;
+background:white;
+padding:60px;
+border:8px solid gold;
+text-align:center;
+box-shadow:0 20px 50px rgba(0,0,0,0.3);
+border-radius:10px;
+position:relative;
+}
+
+/* Title */
+
+.title{
+font-size:42px;
+color:#0d6efd;
+font-weight:bold;
+margin-bottom:10px;
+}
+
+.subtitle{
+font-size:20px;
+margin-bottom:30px;
+}
+
+/* Student Name */
+
+.name{
+font-size:36px;
+font-weight:bold;
+color:#000;
+margin:20px 0;
+border-bottom:2px solid #ddd;
+display:inline-block;
+padding:10px 40px;
+}
+
+/* Course */
+
+.course{
+font-size:24px;
+margin:20px 0;
+color:#333;
+}
+
+/* Footer */
+
+.footer{
+display:flex;
+justify-content:space-between;
+margin-top:60px;
+}
+
+.sign{
+text-align:center;
+}
+
+.sign-line{
+border-top:2px solid black;
+width:200px;
+margin:auto;
+margin-top:10px;
+}
+
+/* Button */
+
+button{
+margin-top:30px;
+padding:12px 30px;
+background:#0d6efd;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-size:16px;
+}
+
+button:hover{
+background:#084298;
+}
+
+/* Certificate ID */
+
+.id{
+position:absolute;
+bottom:10px;
+right:20px;
+font-size:12px;
+color:#555;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="certificate">
+
+<div class="title">Certificate of Completion</div>
+
+<div class="subtitle">
+This certificate is proudly presented to
+</div>
+
+<div class="name" id="studentName"></div>
+
+<div class="subtitle">
+for successfully completing the course
+</div>
+
+<div class="course">Python Fundamentals & Data Analytics</div>
+
+<p>Date: <span id="date"></span></p>
+
+<div class="footer">
+
+<div class="sign">
+<div class="sign-line"></div>
+Instructor
+</div>
+
+<div class="sign">
+<div class="sign-line"></div>
+Director
+</div>
+
+</div>
+
+<button onclick="downloadCertificate()">Download Certificate</button>
+
+<div class="id">
+Certificate ID: <span id="certId"></span>
+</div>
+
+</div>
+
+<script>
+
+
+</script>
+
+</body>
+</html>
